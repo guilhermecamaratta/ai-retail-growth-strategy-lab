@@ -1328,7 +1328,13 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(
+const applicationRoot =
+  import.meta.hot?.data.root ?? createRoot(document.getElementById("root"));
+if (import.meta.hot)
+  import.meta.hot.dispose((data) => {
+    data.root = applicationRoot;
+  });
+applicationRoot.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
