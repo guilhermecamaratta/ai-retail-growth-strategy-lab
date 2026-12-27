@@ -1,0 +1,33 @@
+{
+  "name": "ai-retail-growth-strategy-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal product case study: AI-assisted retail growth strategy, channel prioritization, causal referral economics, an interactive workflow and a bounded AI analyst. Synthetic data only.",
+  "author": "Guilherme Camaratta",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab.git"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs --production",
+    "test": "node --test tests/*.test.mjs",
+    "scan": "node scripts/public-check.mjs",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.6",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3"
+  }
+}
