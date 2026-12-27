@@ -1,12 +1,20 @@
 # Security and privacy
 
-This is a local educational reference application. All fixtures are generated, all business entities are fictional and no production service is connected. No guarantee of absolute security is made.
+This project includes a local educational reference application and a public static demonstration. All fixtures are generated, all business entities are fictional and no production service is connected. No guarantee of absolute security is made.
 
 ## Release boundary
 
 No configured API key, access token, environment file, customer export, production hostname, deployment ID, private document or real organization's asset is included. The repository starts with its own Git history. Runtime logs and generated build artifacts are ignored.
 
-## Runtime protections
+## Public demonstration
+
+The public site is intentionally open to everyone without login or credentials. It deploys only static assets. Guided analysis runs in the visitor's browser and never invokes the model-backed server. No API key or access token is required, read or published by the public runtime. Questions entered in guided mode are not sent to an AI provider.
+
+The public build removes the local API request paths and adds a Content Security Policy with `connect-src 'none'`. A build check verifies those boundaries. The separate local backend remains available for an operator to configure privately; its API routes are not deployed to GitHub Pages.
+
+The deployment workflow uploads only `dist/`, runs only on the main branch or explicit workflow dispatch, and uses GitHub-managed short-lived credentials for Pages. It does not receive a model API key.
+
+## Local backend protections
 
 - Local loopback binding, Host validation and exact same-origin checks for POST requests.
 - JSON-only input, request-size limits, question-length bounds and basic local rate limiting.
@@ -18,7 +26,7 @@ No configured API key, access token, environment file, customer export, producti
 - Application errors do not include provider response bodies, full request details or arbitrary exceptions.
 - No analytics, tracking scripts, external fonts or third-party browser assets.
 
-## Before hosting
+## Before hosting the model-backed backend
 
 Add authentication, per-user authorization, persistent quotas, distributed rate limits, deployment-specific CSRF protections, transport security, access auditing without sensitive content and appropriate abuse controls. A system prompt alone is not a security boundary. Do not put private information into a model prompt.
 

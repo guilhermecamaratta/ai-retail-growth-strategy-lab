@@ -1,3 +1,4 @@
+import { publicDemo, publicDemoAnswer } from "./public-demo.js";
 import Presentation, { DeckCanvas, deck } from "./Presentation.jsx";
 import ReferralPrototype from "./ReferralPrototype.jsx";
 import "./referral.css";
@@ -944,14 +945,18 @@ function Agent({ live }) {
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: text }),
-      });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error);
-      setAnswer(body);
+      if (publicDemo) {
+        setAnswer(publicDemoAnswer(text));
+      } else {
+        const res = await fetch("/api/agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: text }),
+        });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.error);
+        setAnswer(body);
+      }
     } catch (e) {
       setError(e.message);
     } finally {
@@ -1086,7 +1091,7 @@ function Agent({ live }) {
         <p className="chat-footer">
           {live
             ? "AI output can be wrong. Verify tool results and assumptions."
-            : "Bring your own server-side API key and model to enable the live AI agent."}
+            : "The public demo runs without credentials or model calls. Live AI is available only in a separately configured local backend."}
         </p>
       </Panel>
     </div>
@@ -1195,6 +1200,7 @@ function App() {
     [merchant, setMerchant] = useState("All"),
     [channel, setChannel] = useState("All");
   useEffect(() => {
+    if (publicDemo) return;
     fetch("/api/status")
       .then((r) => r.json())
       .then((s) => setLive(s.live))

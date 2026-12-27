@@ -1,6 +1,6 @@
 # AI Retail Growth Strategy Lab
 
-**[Download the presentation (PDF)](https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab/raw/refs/heads/main/docs/presentation.pdf)** · [Platform screenshots](#platform-in-action) · [AI agent architecture](#the-ai-agent) · [Run locally](#run-locally)
+**[Open the live demo](https://guilhermecamaratta.github.io/ai-retail-growth-strategy-lab/)** · **[Download the presentation (PDF)](https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab/raw/refs/heads/main/docs/presentation.pdf)** · [Platform screenshots](#platform-in-action) · [AI agent architecture](#the-ai-agent) · [Run locally](#run-locally)
 
 An **independent personal Product case study** combining a business problem, a testable recommendation, interactive decision models and a working **read-only AI analyst**.
 
@@ -9,6 +9,12 @@ An **independent personal Product case study** combining a business problem, a t
 > **Educational study only.** Every dataset, organization, entity and operational scenario in this repository is fictional or programmatically generated. There is no affiliation with a real organization, no real customer data and no claim of measured commercial impact.
 
 ![Presentation-first platform](docs/screenshots/presentation.jpg)
+
+## Try it online
+
+**[Open the platform](https://guilhermecamaratta.github.io/ai-retail-growth-strategy-lab/)** — no login, password, registration or API key is required. Try the presentation controls, Explore views, filters, decision models, workflow prototype and guided analyst.
+
+The public site is a **static, credential-free demonstration** hosted on GitHub Pages. Guided analysis runs entirely in the browser, with synthetic data and no AI provider calls. It is labeled as deterministic. The optional model-backed agent remains in the separate local Node.js backend; it is not exposed by the public deployment.
 
 ## The product problem
 
@@ -121,13 +127,19 @@ npm run build
 npm start
 ```
 
-`npm start` serves the built application locally. The server binds to loopback and requires same-origin POST requests. This release is not a multiuser hosted service.
+`npm start` serves the built application locally. The server binds to loopback and requires same-origin POST requests. The public demo is deployed separately as a static site; this local server is not exposed on GitHub Pages.
 
 ### Optional live AI configuration
 
 Supply **your own** `OPENAI_API_KEY` and `OPENAI_MODEL` through the server process environment or a secret manager. No configured credential, environment file or production identifier is included. Both variables are required to activate live mode; otherwise the application stays in guided mode. `PORT` optionally changes the local port.
 
-Credentials never enter the frontend bundle. Provider payloads are not returned as application errors or written to logs. Hosting publicly requires authentication, authorization, persistent per-user quotas and appropriate monitoring. See [security guidance](SECURITY.md).
+Credentials never enter the frontend bundle. Provider payloads are not returned as application errors or written to logs. Exposing the model-backed backend publicly would require authentication, authorization, persistent per-user quotas and appropriate monitoring. These requirements do not apply to visiting the credential-free static demo. See [security guidance](SECURITY.md).
+
+## Deploy the public demo
+
+`npm run build:public` produces the static site with the correct repository base path and a content policy that blocks browser API connections. The build verification rejects server API paths and credential references in browser assets. Only `dist/` is uploaded by the GitHub Pages workflow; server code, environment files and credentials are excluded.
+
+A push to `main` runs the tests and publishes the static demonstration through GitHub Actions. Deployment uses GitHub-managed short-lived workflow credentials, with no manually supplied deployment token in the repository. See [deployment notes](docs/DEPLOYMENT.md).
 
 ## Presentation and documentation
 

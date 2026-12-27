@@ -11,3 +11,7 @@ The React interface provides Present, Explore, Decision Lab, Product Workflow, A
 All API credentials are process-environment inputs on the server. No environment file is supplied. The browser receives only public study content, assistant text and tool evidence.
 
 The screenshot gallery captures the actual local UI. `scripts/build-presentation.py` builds a fresh presentation using the project's public content and those screenshots. PDF generation does not require or ingest private source material.
+
+## Public static deployment
+
+The `public-demo` build routes guided analysis directly to shared domain functions in the browser and omits calls to local API routes. GitHub Pages publishes only the Vite `dist/` artifact. The public runtime never imports the server-side provider adapter or uses credentials. A build-time check verifies that no server API paths or credential names remain in browser JavaScript. The optional model-backed Node runtime remains a separate local mode.
