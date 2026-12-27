@@ -1,19 +1,20 @@
-# Public deployment
+# Deployment
 
-Live URL: https://guilhermecamaratta.github.io/ai-retail-growth-strategy-lab/
+**Live app:** https://guilhermecamaratta.github.io/ai-retail-growth-strategy-lab/
 
-Provider: GitHub Pages. Source: this repository's `main` branch through `.github/workflows/deploy-pages.yml`.
+The site is on GitHub Pages. A push to `main` starts `.github/workflows/deploy-pages.yml`:
 
-## Visitor access
+1. Install the locked dependencies without running their scripts.
+2. Scan the tracked files and run the tests.
+3. Build the public site and check its contents.
+4. Publish only the `dist/` folder.
 
-The site has no sign-in, password, registration or API-key requirement. It serves the synthetic study interface and all credential-free interactions. Guided analysis is deterministic and entirely browser-side. It does not invoke a live model or send questions to a provider.
+GitHub creates a short-lived credential for the deployment. The repository has no deployment token and no AI key.
 
-## Build and publish
+A second workflow, `check.yml`, runs the tests and scans the full history for secrets on every push and pull request.
 
-`npm run build:public` builds with the correct repository base path, omits backend calls and verifies the resulting assets. The workflow installs locked dependencies, runs the tracked-file scan, tests and public build, then publishes only `dist/`. GitHub manages deployment credentials; no deployment token or model API key is committed or provided to the build.
+## After a deployment
 
-The project remains runnable locally with `npm run dev`. A local operator can separately configure the Node backend for live AI. That backend and any associated credentials are not deployed to this public site.
+Confirm that both workflows passed, that the deployment points to the expected commit, and that the site opens in a private window. Then try the slides, the calculators, the prototype and the analyst. A green build alone does not prove that the site works.
 
-## Verification
-
-Check the Pages deployment for the intended main-branch commit, then verify anonymous HTTPS access and exercise the presentation, models, workflow and guided analyst in a browser. Keep the live link in the README and repository Website field. A successful build alone is not proof that the public URL is serving correctly.
+The live AI mode is never deployed.

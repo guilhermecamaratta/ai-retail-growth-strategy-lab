@@ -1,44 +1,9 @@
 {
-  "kind": "growth",
   "slug": "ai-retail-growth-strategy-lab",
   "title": "AI Retail Growth Strategy Lab",
   "shortName": "Growth Lab",
-  "industry": "Retail growth strategy",
+  "industry": "retail growth strategy",
   "port": 4411,
-  "kicker": "GROWTH STRATEGY / DECISION INTELLIGENCE",
-  "heading": "Growth, with a clearer direction.",
-  "subheading": "A product strategy workspace for channel diversification, causal measurement and pilot economics.",
-  "prompts": [
-    "Which channel opportunities deserve a closer look?",
-    "How does incrementality change the referral scenario?",
-    "What guardrails should stop a pilot?"
-  ],
-  "features": [
-    "Six-channel acquisition dashboard with synthetic data",
-    "Transparent RICE prioritization and confidence assumptions",
-    "Referral economics and causal incrementality simulator",
-    "Controlled referral lifecycle prototype",
-    "Read-only AI analyst with inspectable tool evidence"
-  ],
-  "description": "Personal product case study: AI-assisted retail growth strategy, channel prioritization, causal referral economics, an interactive workflow and a bounded AI analyst. Synthetic data only.",
-  "accent": "#e87545",
-  "problem": "How can a fictional retailer diversify acquisition without confusing attributed conversions with genuinely incremental demand?",
-  "decision": "Run a bounded referral experiment while protecting baseline demand and contribution margin.",
-  "assumptions": [
-    "6,000 eligible people and an assumed 18% purchase rate",
-    "A $9 reward for each attributed buyer and $62 contribution for each incremental buyer",
-    "A $1,600 fixed pilot cost; participation and causal incrementality remain adjustable"
-  ],
-  "guardrails": [
-    "Do not equate attributed conversions with causal lift.",
-    "Count a buyer once under one acquisition origin.",
-    "Use a randomized holdout, fraud checks and contribution-margin stops."
-  ],
-  "workflow": [
-    "Preview an invitation without sending it.",
-    "Simulate a qualified purchase.",
-    "Complete the safety window before approving a demo reward.",
-    "Let a qualified invited buyer start a new cycle."
-  ],
+  "description": "Personal product study: acquisition mix diagnosis, channel prioritization, referral pilot economics, an interactive mobile journey and a bounded AI analyst. Synthetic data only.",
   "repo": "https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab"
 }

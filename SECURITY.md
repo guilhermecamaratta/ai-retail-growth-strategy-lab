@@ -1,35 +1,41 @@
 # Security and privacy
 
-This project includes a local educational reference application and a public static demonstration. All fixtures are generated, all business entities are fictional and no production service is connected. No guarantee of absolute security is made.
+This repository has a public static site and an optional local app. All data is synthetic. No production system is connected. These controls reduce risk, but they do not guarantee absolute security.
 
-## Release boundary
+## The public site
 
-No configured API key, access token, environment file, customer export, production hostname, deployment ID, private document or real organization's asset is included. The repository starts with its own Git history. Runtime logs and generated build artifacts are ignored.
+- Open to everyone, with no login, password or key.
+- Only static files are published. The server code is not part of the site.
+- The analyst runs in the visitor's browser. Questions are not sent anywhere.
+- A content security policy blocks network connections, external scripts, inline styles, frames and forms (`connect-src 'none'`).
+- No cookies, analytics, tracking, external fonts or third-party files.
+- `npm run build:public` fails if the build contains API routes, credential names, source maps or server files.
 
-## Public demonstration
+## The optional local server
 
-The public site is intentionally open to everyone without login or credentials. It deploys only static assets. Guided analysis runs in the visitor's browser and never invokes the model-backed server. No API key or access token is required, read or published by the public runtime. Questions entered in guided mode are not sent to an AI provider.
+- Listens only on `127.0.0.1` and checks the host and the origin of each request.
+- Accepts only JSON, with limits on size, length and frequency.
+- Reads the key only from the server environment. The browser never receives it.
+- Gives the model four read-only tools and checks every argument.
+- Stops after four rounds of tools, after a timeout, or after 12 live questions in one session.
+- Never returns or logs the provider's error details.
+- Has no tool that browses, runs code, reads files or changes anything.
 
-The public build removes the local API request paths and adds a Content Security Policy with `connect-src 'none'`. A build check verifies those boundaries. The separate local backend remains available for an operator to configure privately; its API routes are not deployed to GitHub Pages.
+In live mode, your question and the synthetic results go to the AI provider. Do not type private information.
 
-The deployment workflow uploads only `dist/`, runs only on the main branch or explicit workflow dispatch, and uses GitHub-managed short-lived credentials for Pages. It does not receive a model API key.
+## Before hosting the live mode
 
-## Local backend protections
+It would need sign-in, permissions, a quota per user, distributed rate limits, HTTPS, access logs without sensitive content and abuse controls. A system prompt is not a security control.
 
-- Local loopback binding, Host validation and exact same-origin checks for POST requests.
-- JSON-only input, request-size limits, question-length bounds and basic local rate limiting.
-- API credentials read only on the server, never sent to the browser.
-- An explicit operator-selected model, provider timeout and four-round tool limit.
-- Two allowlisted tools; strict argument validation and deterministic calculations.
-- A twelve-request local session budget for live AI calls.
-- No arbitrary code execution, external browsing, file-read tool or business-system mutation.
-- Application errors do not include provider response bodies, full request details or arbitrary exceptions.
-- No analytics, tracking scripts, external fonts or third-party browser assets.
+## Build and deployment
 
-## Before hosting the model-backed backend
+- Workflow actions are pinned to a commit, not to a tag.
+- Workflows start with read-only permission. Only the deployment job can publish to Pages.
+- Installation ignores package scripts.
+- Each push runs the tests, the file scan and a scan of the full Git history for secrets. Reports are not published as artifacts.
 
-Add authentication, per-user authorization, persistent quotas, distributed rate limits, deployment-specific CSRF protections, transport security, access auditing without sensitive content and appropriate abuse controls. A system prompt alone is not a security boundary. Do not put private information into a model prompt.
+## If a secret is exposed
 
-If a credential has been exposed elsewhere, revoke and rotate it at its provider. Removing a value from this project does not invalidate an older copy. Report a potential exposure privately; never post secrets in an issue.
+Revoke it at the provider first, then replace it. Deleting it from a file or from the history does not make it safe again. Report it in private and never paste it in an issue.
 
-The public-file check and Gitleaks catch known patterns, not every possible secret. Dependency audit results describe known advisories at the time of the check, not a guarantee about future vulnerabilities.
+Automatic scans find known patterns, not every possible secret.

@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { resolve, sep, extname } from "node:path";
-import { answerQuestion } from "./agent.mjs";
+import { answerQuestion, liveConfiguration } from "./agent.mjs";
 import config from "../src/config.json" with { type: "json" };
 export function requestAllowed(method, host, origin, port) {
   return (
@@ -49,7 +49,7 @@ export async function start() {
       const path = new URL(req.url || "/", "http://localhost").pathname;
       if (path === "/api/status" && req.method === "GET")
         return json(200, {
-          live: Boolean(process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL),
+          live: Boolean(liveConfiguration()),
           scope: "synthetic, read-only study data",
         });
       if (path.startsWith("/api/")) {
@@ -61,11 +61,8 @@ export async function start() {
           return json(415, { error: "JSON required." });
         if (busy || Date.now() - last < 1500)
           return json(429, { error: "Wait briefly before the next question." });
-        if (
-          process.env.OPENAI_API_KEY &&
-          process.env.OPENAI_MODEL &&
-          liveRequests >= 12
-        )
+        const live = Boolean(liveConfiguration());
+        if (live && liveRequests >= 12)
           return json(429, {
             error:
               "Local live-request budget reached. Restart deliberately to reset it.",
@@ -91,10 +88,9 @@ export async function start() {
             raw.question.trim().length < 4
           )
             return json(400, {
-              error: "Use a study question of 4–1,200 characters.",
+              error: "Use a study question of 4 to 1,200 characters.",
             });
-          if (process.env.OPENAI_API_KEY && process.env.OPENAI_MODEL)
-            liveRequests++;
+          if (live) liveRequests++;
           return json(200, await answerQuestion(raw.question));
         } finally {
           busy = false;
@@ -114,6 +110,8 @@ export async function start() {
         ".svg": "image/svg+xml",
         ".png": "image/png",
         ".jpg": "image/jpeg",
+        ".woff2": "font/woff2",
+        ".pdf": "application/pdf",
       };
       if (!types[extname(file)]) return json(404, { error: "Not found." });
       try {

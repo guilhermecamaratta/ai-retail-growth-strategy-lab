@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => {
                   attrs: {
                     "http-equiv": "Content-Security-Policy",
                     content:
-                      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'",
+                      "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'",
                   },
                   injectTo: "head-prepend",
                 },

@@ -1,17 +1,50 @@
 # Architecture
 
-The React interface provides Present, Explore, Decision Lab, Product Workflow, AI Analyst and Appendix views. The presentation uses 16:9 canvases and dedicated navigation, notes, index and fullscreen controls. Browser state is ephemeral. There is no account store, production data source, mailing integration or remote mutation.
+```
+src/
+  config.json        name, port and links
+  data/dataset.js    synthetic data from a fixed seed
+  lib/model.js       every calculation used in the app
+  lib/tools.js       the four read-only analyst tools
+  lib/toolkit.js     tool list, schemas and argument checks
+  lib/guided.js      question rules and answer templates
+  lib/runtime.js     chooses the browser rules or the local server
+  deck/              slide text, slide layouts
+  pages/             the other pages of the app
+  ui/                shared stage, controls and charts
+server/
+  index.mjs          local server and request checks
+  agent.mjs          optional OpenAI tool loop
+scripts/             checks, PDF and screenshots
+tests/               models, tools, guided and live analyst
+```
 
-`src/data.js` generates deterministic synthetic fixtures. `src/domain.js` defines the pure metrics, scenario calculations, safety routes and guided demonstration. The frontend and backend share these functions so numerical results follow the same definitions.
+## One source for every number
 
-`server/index.mjs` hosts the local UI and two application endpoints: GET `/api/status` reports whether live mode is configured; POST `/api/agent` validates a study question and invokes the analyst. The server uses Vite middleware in development and serves only built static assets in production mode.
+The slides, the calculators, the prototype, the analyst and the tests call the same functions in `src/lib/model.js`. A number cannot be different in two places.
 
-`server/agent.mjs` contains the OpenAI API adapter and bounded tool loop. The model can request only a summary or a validated scenario calculation. Tool evidence is returned to the user. No model-generated code is evaluated. The agent has no write tools. The guided fallback is explicitly deterministic and does not claim to be a model response.
+## Presentation
 
-All API credentials are process-environment inputs on the server. No environment file is supplied. The browser receives only public study content, assistant text and tool evidence.
+Each slide is drawn on a fixed canvas of 1440 by 810 points and scaled to the screen. On a phone, the text of the slide appears below it at a readable size. The PDF is printed from the same slides, so its text can be selected and searched.
 
-The screenshot gallery captures the actual local UI. `scripts/build-presentation.py` builds a fresh presentation using the project's public content and those screenshots. PDF generation does not require or ingest private source material.
+Links use the part after `#`, such as `#/present/direction`. This works on static hosting without server rules.
 
-## Public static deployment
+## Two analyst paths
 
-The `public-demo` build routes guided analysis directly to shared domain functions in the browser and omits calls to local API routes. GitHub Pages publishes only the Vite `dist/` artifact. The public runtime never imports the server-side provider adapter or uses credentials. A build-time check verifies that no server API paths or credential names remain in browser JavaScript. The optional model-backed Node runtime remains a separate local mode.
+**Guided, in the browser.** Keyword rules score the question and choose one calculation. Numbers in the question become inputs. A template writes the answer. When no rule matches, the analyst says so and runs nothing.
+
+**Live, on a local server.** `server/agent.mjs` sends the question and the tool list to the OpenAI API. The model may ask for up to three tools per round, for up to four rounds. The server checks each request, runs the function and returns the result. The final answer goes to the browser with the evidence.
+
+Both paths call `toolkit.call`. It refuses unknown tools, unknown arguments, missing arguments, wrong types and values out of range.
+
+## Public build
+
+`npm run build:public` sets a build-time switch. The code that calls the local server is removed from the bundle, and the page gets a policy that blocks network connections. `scripts/check-public-build.mjs` confirms both.
+
+## State
+
+The app has no accounts and no database. Nothing is stored. A reload returns to the starting values.
+
+## Visual identity
+
+This study has its own look: night blue and apricot, Plus Jakarta Sans, a dark stage with an answer band under each slide. Colors used in charts were checked for color-blind readers, and no information depends on color alone.
