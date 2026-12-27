@@ -17,6 +17,27 @@ import {
 } from "lucide-react";
 import { MixChart, ReturnMatrix, RoiCurve } from "../ui/charts.jsx";
 import { JourneySteps, Phone, journey } from "../ui/Phone.jsx";
+import { useHint } from "../ui/hint.jsx";
+import {
+  bandHints,
+  boardDetails,
+  channelHint,
+  costHint,
+  economicsHints,
+  foundationHints,
+  journeyHints,
+  learnHints,
+  loopHint,
+  modeHints,
+  modelHints,
+  phaseHints,
+  promiseHints,
+  proofHints,
+  signalHint,
+  stageHints,
+  termHints,
+  toolHints,
+} from "./hints.js";
 import {
   HURDLE,
   OWNED_TARGET,
@@ -46,7 +67,7 @@ function Frame({ slide, children, className = "" }) {
               <span>{part.title}</span>
             </>
           ) : (
-            "Growth strategy study"
+            "Sports retail, growth strategy study"
           )}
         </p>
         <p className="slide-mark">
@@ -100,10 +121,11 @@ const promises = [
   ],
 ];
 function Promises() {
+  const bind = useHint();
   return (
     <div className="promises">
       {promises.map(([step, title, text], index) => (
-        <section key={step}>
+        <section key={step} {...bind(promiseHints[step])}>
           <small>
             {index + 1}. {step}
           </small>
@@ -119,7 +141,9 @@ function Direction({ slide }) {
   return (
     <Frame slide={slide}>
       <div className="thesis">
-        <span className="pill">Strategic direction</span>
+        <span className="pill">
+          Sports retailer: stores, app and online shop
+        </span>
         <h1>
           Hold paid demand steady.
           <br />
@@ -142,33 +166,38 @@ const models = [
   { name: "General marketplaces", x: 17, y: 72, group: "scale" },
   { name: "Price-led marketplaces", x: 9, y: 88, group: "scale" },
   { name: "Fast-delivery apps", x: 25, y: 60, group: "scale" },
-  { name: "Media publishers", x: 14, y: 22, group: "attention" },
-  { name: "Creators", x: 35, y: 13, group: "attention" },
-  { name: "Outlet specialists", x: 62, y: 80, group: "special" },
-  { name: "Category specialists", x: 73, y: 58, group: "special" },
-  { name: "Brand-direct stores", x: 71, y: 28, group: "brand" },
-  { name: "Member clubs", x: 78, y: 12, group: "brand" },
+  { name: "Sports media", x: 14, y: 22, group: "attention" },
+  { name: "Athletes and creators", x: 35, y: 13, group: "attention" },
+  { name: "Sports outlets", x: 62, y: 80, group: "special" },
+  { name: "Running specialists", x: 73, y: 58, group: "special" },
+  { name: "Sports brand stores", x: 71, y: 28, group: "brand" },
+  { name: "Training clubs", x: 78, y: 12, group: "brand" },
 ];
 const modelRows = [
   [
     "Scale",
+    "scale",
     "Range, price and paid benefits. They win when the shopper already knows what to buy.",
   ],
   [
     "Specialization",
+    "special",
     "Expertise, curation and service. They win when the choice is hard.",
   ],
   [
     "Community",
+    "brand",
     "Membership, launches and shared interests. They win before shopping starts.",
   ],
 ];
 function MarketModels({ slide }) {
+  const bind = useHint();
+  const [group, setGroup] = useState(null);
   return (
     <Frame slide={slide}>
       <div className="market">
         <figure
-          className="market-map"
+          className={`market-map ${group ? `shows-${group}` : ""}`}
           aria-label="Illustrative map of retail business models"
         >
           <span className="q q1">Attention and influence</span>
@@ -180,6 +209,7 @@ function MarketModels({ slide }) {
               key={model.name}
               className={`point point--${model.group}`}
               style={{ left: `${model.x}%`, top: `${model.y}%` }}
+              {...bind(modelHints[model.name])}
             >
               <i />
               {model.name}
@@ -188,9 +218,10 @@ function MarketModels({ slide }) {
           <span
             className="point point--self"
             style={{ left: "57%", top: "43%" }}
+            {...bind(modelHints["The retailer in this study"])}
           >
             <i />
-            The retailer in this study
+            The sports retailer in this study
           </span>
           <figcaption className="axis-x">
             Breadth and convenience
@@ -206,8 +237,12 @@ function MarketModels({ slide }) {
         <aside className="ink-panel">
           <h3>How each model wins buyers</h3>
           <dl>
-            {modelRows.map(([name, text]) => (
-              <div key={name}>
+            {modelRows.map(([name, id, text]) => (
+              <div
+                key={name}
+                onPointerEnter={() => setGroup(id)}
+                onPointerLeave={() => setGroup(null)}
+              >
                 <dt>{name}</dt>
                 <dd>{text}</dd>
               </div>
@@ -266,12 +301,13 @@ const stages = [
   },
 ];
 function GrowthSystem({ slide }) {
+  const bind = useHint();
   const [active, setActive] = useState("referral");
   return (
     <Frame slide={slide}>
       <div className="growth">
         <div className="growth-funnel">
-          <p className="loop-note">
+          <p className="loop-note" {...bind(loopHint)}>
             <Repeat2 size={20} />
             <span>
               <b>The referral loop</b>Each new buyer can bring the next one
@@ -286,8 +322,8 @@ function GrowthSystem({ slide }) {
                 "--inset": `${index * 6.2}%`,
                 "--next": `${(index + 1) * 6.2}%`,
               }}
-              onClick={() => setActive(stage.id)}
               aria-pressed={active === stage.id}
+              {...bind(stageHints[stage.id], () => setActive(stage.id))}
             >
               <strong>{stage.name}</strong>
               <span>{stage.text}</span>
@@ -301,6 +337,7 @@ function GrowthSystem({ slide }) {
               <li
                 key={stage.id}
                 className={`tone-${stage.tone} ${active === stage.id ? "is-active" : ""}`}
+                onPointerEnter={() => setActive(stage.id)}
               >
                 <strong>{stage.name}</strong>
                 <p>{stage.levers}</p>
@@ -326,6 +363,7 @@ const riceTerms = [
   ["Effort", "Full team sprints of two weeks"],
 ];
 function ChannelRanking({ slide }) {
+  const bind = useHint();
   const rows = rankedChannels();
   const top = rows[0];
   return (
@@ -338,7 +376,7 @@ function ChannelRanking({ slide }) {
         </span>
         <dl>
           {riceTerms.map(([term, text]) => (
-            <div key={term}>
+            <div key={term} {...bind(termHints[term])}>
               <dt>{term}</dt>
               <dd>{text}</dd>
             </div>
@@ -359,7 +397,11 @@ function ChannelRanking({ slide }) {
           </thead>
           <tbody>
             {rows.map((row, index) => (
-              <tr key={row.id} className={index === 0 ? "is-first" : ""}>
+              <tr
+                key={row.id}
+                className={index === 0 ? "is-first" : ""}
+                {...bind(channelHint(row))}
+              >
                 <td>{row.name}</td>
                 <td>{count(row.reach)}</td>
                 <td>
@@ -387,7 +429,7 @@ function ChannelRanking({ slide }) {
           <table>
             <tbody>
               {impactBands.map((band, index) => (
-                <tr key={band.score}>
+                <tr key={band.score} {...bind(bandHints[index])}>
                   <td>
                     {index === impactBands.length - 1
                       ? `Below ${impactBands[index - 1].min}`
@@ -452,11 +494,12 @@ const proofs = [
   ],
 ];
 function FourProofs({ slide }) {
+  const bind = useHint();
   return (
     <Frame slide={slide}>
       <div className="proofs">
         {proofs.map(([Icon, name, title, text, evidence]) => (
-          <section key={name}>
+          <section key={name} {...bind(proofHints[name])}>
             <p>
               <Icon size={22} />
               {name}
@@ -475,6 +518,7 @@ function FourProofs({ slide }) {
 }
 
 function PilotEconomics({ slide }) {
+  const bind = useHint();
   const base = signals.at(-1);
   return (
     <Frame slide={slide}>
@@ -484,15 +528,15 @@ function PilotEconomics({ slide }) {
           <strong>{signed(base.roi)}</strong>
           <p>Return with {base.incrementality}% truly new purchases</p>
           <dl>
-            <div>
+            <div {...bind(economicsHints.Contribution)}>
               <dt>Contribution</dt>
               <dd>{money(base.gain)}</dd>
             </div>
-            <div>
+            <div {...bind(economicsHints["Full cost"])}>
               <dt>Full cost</dt>
               <dd>{money(base.cost)}</dd>
             </div>
-            <div>
+            <div {...bind(economicsHints.Net)}>
               <dt>Net</dt>
               <dd>{money(base.net)}</dd>
             </div>
@@ -519,6 +563,7 @@ function PilotEconomics({ slide }) {
                 <tr
                   key={row.id}
                   className={row.id === "strong" ? "is-first" : ""}
+                  {...bind(signalHint(row))}
                 >
                   <td>{row.label}</td>
                   <td>{row.incrementality}%</td>
@@ -531,7 +576,7 @@ function PilotEconomics({ slide }) {
               ))}
             </tbody>
           </table>
-          <p className="economics-formula">
+          <p className="economics-formula" {...bind(costHint)}>
             <span className="fraction">
               <b>Contribution − full cost</b>
               <b>Full cost</b>
@@ -564,6 +609,7 @@ const states = {
 };
 export function DecisionBoard() {
   const [active, setActive] = useState("partial");
+  const [card, setCard] = useState("Incremental buyers");
   const signal = signals.find((item) => item.id === active);
   const state = states[active];
   const cards = [
@@ -629,23 +675,40 @@ export function DecisionBoard() {
         </div>
         <p className="board-decision" aria-live="polite">
           <small>Decision for this review</small>
-          <strong>{signal.decision}</strong>
+          <strong key={active}>{signal.decision}</strong>
         </p>
       </div>
       <div className="board-cards">
         {cards.map(([Icon, kind, title, text, value, rule], index) => (
-          <section key={title} className={index === 0 ? "is-main" : ""}>
+          <section
+            key={title}
+            className={`${index === 0 ? "is-main" : ""} ${card === title ? "is-shown" : ""}`}
+            tabIndex={0}
+            onPointerEnter={() => setCard(title)}
+            onFocus={() => setCard(title)}
+            onClick={() => setCard(title)}
+          >
             <small>
               {kind}
               <Icon size={18} />
             </small>
             <h3>{title}</h3>
             <p>{text}</p>
-            <strong>{value}</strong>
+            <strong key={active}>{value}</strong>
             <footer>{rule}</footer>
           </section>
         ))}
       </div>
+      <dl className="board-detail" key={card} aria-live="polite">
+        <div>
+          <dt>{card}</dt>
+          <dd>{boardDetails[card][0]}</dd>
+        </div>
+        <div>
+          <dt>Why it was chosen</dt>
+          <dd>{boardDetails[card][1]}</dd>
+        </div>
+      </dl>
       <p className="board-rule">
         <b>Shared rule</b>Stop on harm or negative contribution. Iterate on
         positive lift below the hurdle. Expand only when lift, return and
@@ -669,13 +732,14 @@ const learn = [
   ["Economics", "Does the contribution cover rewards, operation and team?"],
 ];
 function MemberJourney({ slide }) {
+  const bind = useHint();
   const [step, setStep] = useState(0);
   return (
     <Frame slide={slide}>
       <div className="member">
         <div>
           <h3>The journey</h3>
-          <JourneySteps step={step} onSelect={setStep} />
+          <JourneySteps step={step} onSelect={setStep} hints={journeyHints} />
         </div>
         <Phone
           step={step}
@@ -685,7 +749,7 @@ function MemberJourney({ slide }) {
           <h3>What the pilot must prove</h3>
           <dl>
             {learn.map(([name, text]) => (
-              <div key={name}>
+              <div key={name} {...bind(learnHints[name])}>
                 <dt>{name}</dt>
                 <dd>{text}</dd>
               </div>
@@ -756,11 +820,16 @@ const foundations = [
   ],
 ];
 function Roadmap({ slide }) {
+  const bind = useHint();
   return (
     <Frame slide={slide}>
       <div className="phases">
         {phases.map(([when, title, text, items, exit], index) => (
-          <section key={when} className={index === 0 ? "is-first" : ""}>
+          <section
+            key={when}
+            className={index === 0 ? "is-first" : ""}
+            {...bind(phaseHints[title])}
+          >
             <small>{when}</small>
             <h3>{title}</h3>
             <p>{text}</p>
@@ -778,7 +847,7 @@ function Roadmap({ slide }) {
       </div>
       <div className="foundations">
         {foundations.map(([Icon, title, text]) => (
-          <p key={title}>
+          <p key={title} {...bind(foundationHints[title])}>
             <Icon size={24} />
             <span>
               <b>{title}</b>
@@ -798,15 +867,16 @@ export const analystTools = [
   ["get_decision_rules", "Reads the stop, iterate and expand rules"],
 ];
 export function AnalystMap() {
+  const bind = useHint();
   return (
     <div className="agent-map">
-      <section className="agent-in">
+      <section className="agent-in" {...bind(modeHints.question)}>
         <FileSearch size={26} />
         <h3>Question</h3>
         <p>4 to 1,200 characters. Treated as data, never as instructions.</p>
       </section>
       <div className="agent-modes">
-        <section className="is-public">
+        <section className="is-public" {...bind(modeHints.guided)}>
           <small>Public site</small>
           <h3>Guided analyst</h3>
           <p>
@@ -814,7 +884,7 @@ export function AnalystMap() {
           </p>
           <footer>No AI model. No network call.</footer>
         </section>
-        <section>
+        <section {...bind(modeHints.live)}>
           <small>Optional, local only</small>
           <h3>Live AI analyst</h3>
           <p>
@@ -829,7 +899,7 @@ export function AnalystMap() {
         <h3>Four read-only tools</h3>
         <ul>
           {analystTools.map(([name, text]) => (
-            <li key={name}>
+            <li key={name} {...bind(toolHints[name])}>
               <code>{name}</code>
               {text}
             </li>
@@ -837,7 +907,7 @@ export function AnalystMap() {
         </ul>
         <p>The same argument checks apply to both modes.</p>
       </section>
-      <section className="agent-out">
+      <section className="agent-out" {...bind(modeHints.answer)}>
         <Eye size={26} />
         <h3>Answer with evidence</h3>
         <p>Every reply lists the tools it used and their raw results.</p>

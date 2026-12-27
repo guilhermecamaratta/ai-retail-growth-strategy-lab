@@ -1,5 +1,7 @@
 # AI Retail Growth Strategy Lab
 
+**Sports retailer.** How can it win new customers online without depending more on paid media?
+
 **[Open the live app](https://guilhermecamaratta.github.io/ai-retail-growth-strategy-lab/)** | **[Download the presentation (PDF)](https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab/raw/refs/heads/main/docs/presentation.pdf)** | [Screenshots](#screenshots) | [AI analyst](#the-ai-analyst) | [Run locally](#run-locally)
 
 ![The first slide of the presentation](docs/screenshots/presentation.jpg)
@@ -8,15 +10,34 @@ A personal product study by **Guilherme Camaratta**. It takes one business probl
 
 > **Educational study.** All data is synthetic. All companies, people and situations are fictional. There is no link to any real organization, and no commercial result is claimed.
 
-## The question
+## About the project
 
-A retailer keeps growing, but almost all of the growth comes from paid media, and each paid buyer costs more. How can it grow the channels it owns without risking the volume it already has?
+**The company.** A fictional sports retailer. It sells shoes, clothing and equipment from several sports brands in physical stores, in an app and online, and it has a member program.
 
-**The recommendation:** Keep paid media steady, run one small referral pilot with a holdout group, and expand only if it brings truly new buyers and pays for itself.
+| Who takes part              | Role                                                |
+| --------------------------- | --------------------------------------------------- |
+| **Shoppers**                | Buy sports products in stores, in the app or online |
+| **Members**                 | Have an account and can invite friends              |
+| **Product and media teams** | Choose where the next sprint and the next dollar go |
+
+**The problem.** The number of new customers keeps growing, but almost all of the growth is bought with ads, and each new customer costs more than the one before.
+
+**What the study does.** It explains the imbalance, ranks six channels the retailer owns and designs a referral pilot. Members invite friends, and a holdout group shows which purchases are truly new.
+
+**The question.** A sports retailer keeps winning new customers, but almost all of the growth comes from paid media, and each paid buyer costs more. How can it grow the channels it owns without risking the volume it already has?
+
+**The recommendation.** Keep paid media steady, run one small referral pilot with a holdout group, and expand only if it brings truly new buyers and pays for itself.
+
+Words used in the study:
+
+- **Paid media:** Ads on search, social networks and other sites.
+- **Owned channel:** A way to reach people without paying for each visit, such as search, the app or a member invitation.
+- **Holdout group:** Similar members who do not see the offer, used for comparison.
+- **Truly new:** A purchase that would not have happened without the program.
 
 ## What is in the app
 
-The app is open to everyone. No login, password or key is needed.
+The app is open to everyone. No login, password or key is needed. It works on a computer and on a phone.
 
 - **Present:** 13 slides on a dark stage, with study question, answer band, notes, sources and fullscreen.
 - **Explore:** the whole argument on one page, by part.
@@ -24,6 +45,8 @@ The app is open to everyone. No login, password or key is needed.
 - **Prototype:** a phone with the member referral journey and the rule behind each screen.
 - **Analyst:** questions answered with the study's own calculations.
 - **Appendix:** definitions, tables and experiment design.
+
+Point at a bar, a row, a card or a step to open a detail card with the numbers and the calculation behind it. The same cards open with the Tab key, or with a tap on a phone.
 
 ## Screenshots
 

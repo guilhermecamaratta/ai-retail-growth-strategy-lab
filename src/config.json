@@ -2,8 +2,8 @@
   "slug": "ai-retail-growth-strategy-lab",
   "title": "AI Retail Growth Strategy Lab",
   "shortName": "Growth Lab",
-  "industry": "retail growth strategy",
+  "industry": "sports retail",
   "port": 4411,
-  "description": "Personal product study: acquisition mix diagnosis, channel prioritization, referral pilot economics, an interactive mobile journey and a bounded AI analyst. Synthetic data only.",
+  "description": "Product study for a fictional sports retailer: how to win new customers online without depending more on paid media. Interactive presentation, calculators, referral prototype and AI analyst. Synthetic data only.",
   "repo": "https://github.com/guilhermecamaratta/ai-retail-growth-strategy-lab"
 }

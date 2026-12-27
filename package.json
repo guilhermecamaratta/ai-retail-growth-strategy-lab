@@ -1,9 +1,9 @@
 {
   "name": "ai-retail-growth-strategy-lab",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Personal product study: acquisition mix diagnosis, channel prioritization, referral pilot economics, an interactive mobile journey and a bounded AI analyst. Synthetic data only.",
+  "description": "Product study for a fictional sports retailer: how to win new customers online without depending more on paid media. Interactive presentation, calculators, referral prototype and AI analyst. Synthetic data only.",
   "author": "Guilherme Camaratta",
   "repository": {
     "type": "git",

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { periodHints, returnHint, roiHint } from "../deck/hints.js";
+import { mark, useHint } from "./hint.jsx";
 import {
   RATIO_THRESHOLD,
   HURDLE,
@@ -16,6 +18,7 @@ const scale = (domain, range) => (value) =>
 
 // Volume and cost use different units, so they get two plots that share the same columns.
 export function MixChart() {
+  const bind = useHint();
   const periods = mixByPeriod();
   const [active, setActive] = useState(periods.length - 1);
   const width = 1180;
@@ -44,7 +47,7 @@ export function MixChart() {
         </div>
         <svg
           viewBox={`0 0 ${width} 330`}
-          role="img"
+          role="group"
           aria-label={`Paid share by period: ${periods.map((p) => percent(p.paidShare)).join(", ")}`}
         >
           {[0, 50, 100].map((tick) => (
@@ -69,9 +72,8 @@ export function MixChart() {
           {periods.map((p, index) => (
             <g
               key={p.period}
-              onMouseEnter={() => setActive(index)}
-              onClick={() => setActive(index)}
               className={index === active ? "column is-active" : "column"}
+              {...mark(bind, periodHints[index], () => setActive(index))}
             >
               <rect
                 x={x(index) - 40}
@@ -85,7 +87,7 @@ export function MixChart() {
                 y={y(p.paidIndex)}
                 width="138"
                 height={y(0) - y(p.paidIndex)}
-                className="fill-paid"
+                className="fill-paid grow"
               />
               <rect
                 x={x(index)}
@@ -93,7 +95,7 @@ export function MixChart() {
                 width="138"
                 height={y(p.paidIndex) - y(p.index) - 3}
                 rx="4"
-                className="fill-owned"
+                className="fill-owned grow"
               />
               <text
                 x={x(index) + 69}
@@ -128,7 +130,7 @@ export function MixChart() {
         </div>
         <svg
           viewBox={`0 0 ${width} 116`}
-          role="img"
+          role="group"
           aria-label={`Cost per paid buyer: ${periods.map((p) => money(p.paidCost)).join(", ")}`}
         >
           <line
@@ -142,10 +144,22 @@ export function MixChart() {
             points={periods
               .map((p, index) => `${x(index) + 69},${c(p.paidCost)}`)
               .join(" ")}
-            className="line-cost"
+            className="line-cost draw"
+            pathLength="1"
           />
           {periods.map((p, index) => (
-            <g key={p.period}>
+            <g
+              key={p.period}
+              className="cost-point"
+              {...mark(bind, periodHints[index], () => setActive(index))}
+            >
+              <rect
+                x={x(index) - 40}
+                y="0"
+                width={step}
+                height="116"
+                className="hit"
+              />
               <circle
                 cx={x(index) + 69}
                 cy={c(p.paidCost)}
@@ -193,6 +207,7 @@ export function MixChart() {
 }
 
 export function ReturnMatrix() {
+  const bind = useHint();
   const rows = rankedChannels();
   const [active, setActive] = useState("referral");
   const x = scale([0, 8], [90, 1240]);
@@ -203,7 +218,7 @@ export function ReturnMatrix() {
     <svg
       className="matrix"
       viewBox="0 0 1260 470"
-      role="img"
+      role="group"
       aria-label="Contribution per dollar of cost against sprints of effort for six owned channels"
     >
       <rect
@@ -293,11 +308,11 @@ export function ReturnMatrix() {
       >
         Contribution per dollar of cost
       </text>
-      {rows.map((row) => (
+      {rows.map((row, index) => (
         <g
           key={row.id}
           className={`bubble ${row.id === active ? "is-active" : ""}`}
-          onMouseEnter={() => setActive(row.id)}
+          {...mark(bind, returnHint(row, index + 1), () => setActive(row.id))}
         >
           <circle cx={x(row.effort)} cy={y(row.ratio)} r="40" className="hit" />
           <circle
@@ -334,7 +349,9 @@ export function ReturnMatrix() {
   );
 }
 
-export function RoiCurve({ marker = 45, inputs = {}, funnel }) {
+export function RoiCurve({ marker = 45, inputs, funnel }) {
+  const bind = useHint();
+  const [probe, setProbe] = useState(null);
   const at = (share) =>
     pilotEconomics({ ...inputs, incrementality: share }, funnel);
   const now = at(marker);
@@ -349,7 +366,8 @@ export function RoiCurve({ marker = 45, inputs = {}, funnel }) {
     <svg
       className="roi-curve"
       viewBox="0 0 620 372"
-      role="img"
+      onPointerLeave={() => setProbe(null)}
+      role="group"
       aria-label={`Return by share of truly new purchases. Break-even at ${breakEven.toFixed(0)} percent.`}
     >
       {[-1, -0.5, 0, 0.5, 1, 2]
@@ -414,6 +432,24 @@ export function RoiCurve({ marker = 45, inputs = {}, funnel }) {
         >
           {tick}%
         </text>
+      ))}
+      {probe !== null && at(probe).roi <= top && (
+        <g className="probe">
+          <line x1={x(probe)} x2={x(probe)} y1="18" y2="326" />
+          <circle cx={x(probe)} cy={y(at(probe).roi)} r="8" />
+        </g>
+      )}
+      {Array.from({ length: 15 }, (_, index) => index * 5).map((share) => (
+        <rect
+          key={share}
+          x={x(share) - 19}
+          y="10"
+          width="38"
+          height="318"
+          className="hit"
+          {...bind(roiHint(share, inputs, funnel), () => setProbe(share))}
+          tabIndex={undefined}
+        />
       ))}
       <text x="332" y="369" textAnchor="middle" className="axis">
         Share of attributed purchases that are truly new

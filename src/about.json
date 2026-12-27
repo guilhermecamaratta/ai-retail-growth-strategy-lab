@@ -1,0 +1,28 @@
+{
+  "segment": "Sports retailer",
+  "brandLine": "Sports retail, customer acquisition",
+  "line": "How can it win new customers online without depending more on paid media?",
+  "company": "A fictional sports retailer. It sells shoes, clothing and equipment from several sports brands in physical stores, in an app and online, and it has a member program.",
+  "people": [
+    ["Shoppers", "Buy sports products in stores, in the app or online"],
+    ["Members", "Have an account and can invite friends"],
+    [
+      "Product and media teams",
+      "Choose where the next sprint and the next dollar go"
+    ]
+  ],
+  "problem": "The number of new customers keeps growing, but almost all of the growth is bought with ads, and each new customer costs more than the one before.",
+  "study": "It explains the imbalance, ranks six channels the retailer owns and designs a referral pilot. Members invite friends, and a holdout group shows which purchases are truly new.",
+  "terms": [
+    ["Paid media", "Ads on search, social networks and other sites"],
+    [
+      "Owned channel",
+      "A way to reach people without paying for each visit, such as search, the app or a member invitation"
+    ],
+    [
+      "Holdout group",
+      "Similar members who do not see the offer, used for comparison"
+    ],
+    ["Truly new", "A purchase that would not have happened without the program"]
+  ]
+}

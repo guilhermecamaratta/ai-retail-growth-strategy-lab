@@ -9,6 +9,7 @@ This page lists what is checked before a release and what is not.
 - the same synthetic data on every run;
 - totals, shares and scenario limits;
 - the decision and safety rules;
+- detail cards with complete text and numbers from the model;
 - different guided answers for different questions, with the evidence behind each one;
 - no network request in the public build;
 - the live analyst with simulated provider responses: allowed tools, rejected tools, round limit and hidden provider errors;
@@ -19,6 +20,7 @@ This page lists what is checked before a release and what is not.
 ## By hand, in a browser
 
 - Every slide on a desktop screen and in the PDF, with no text cut or overlapping.
+- Every detail card with the mouse, and with a tap at 390 points wide, inside the screen.
 - Every page at 1440 and 390 points wide, with no sideways scroll and no console error.
 - Keyboard, wheel, index, notes, sources and fullscreen controls.
 - Each calculator, the full prototype and each suggested question.

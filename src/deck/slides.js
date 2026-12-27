@@ -85,7 +85,7 @@ export const slides = [
     title:
       "Hold paid demand steady. Prove that members bring new buyers. Then grow the channels the retailer owns.",
     message:
-      "One small referral pilot opens the way to a healthier mix, without risking the volume that paid media brings today.",
+      "This fictional sports retailer buys almost all of its growth with ads. One small referral pilot tests a cheaper way to win customers, without risking today's volume.",
     points: [
       "Protect current volume while the pilot runs.",
       "Prove the referral effect against a holdout group.",
@@ -102,14 +102,14 @@ export const slides = [
     theme: "light",
     minutes: 2,
     status: "Context, illustrative",
-    question: "How do different business models win digital shoppers?",
-    title: "Three models compete for the same shopper",
+    question: "Who competes for people who buy sports products online?",
+    title: "Three models compete for the same sports shopper",
     message:
       "Scale, specialization and community attract buyers in different ways. This retailer sits between the last two.",
     points: [
       "Marketplaces win on range, price and convenience.",
       "Specialists win on category knowledge and service.",
-      "Brand-direct stores and creators win on belonging.",
+      "Sports brand stores and creators win on belonging.",
       "Positions are an illustrative map of generic models. No real company is represented.",
     ],
     band: [

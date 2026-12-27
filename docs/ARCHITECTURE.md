@@ -3,13 +3,14 @@
 ```
 src/
   config.json        name, port and links
+  about.json         the company, the people and the problem of the study
   data/dataset.js    synthetic data from a fixed seed
   lib/model.js       every calculation used in the app
   lib/tools.js       the four read-only analyst tools
   lib/toolkit.js     tool list, schemas and argument checks
   lib/guided.js      question rules and answer templates
   lib/runtime.js     chooses the browser rules or the local server
-  deck/              slide text, slide layouts
+  deck/              slide text, slide layouts and detail cards
   pages/             the other pages of the app
   ui/                shared stage, controls and charts
 server/
@@ -26,6 +27,8 @@ The slides, the calculators, the prototype, the analyst and the tests call the s
 ## Presentation
 
 Each slide is drawn on a fixed canvas of 1440 by 810 points and scaled to the screen. On a phone, the text of the slide appears below it at a readable size. The PDF is printed from the same slides, so its text can be selected and searched.
+
+`src/deck/hints.js` writes the detail cards from the model. `src/ui/hint.jsx` shows one card at a time, on hover, keyboard focus or tap, outside the scaled slide so the text keeps a readable size. Without its provider, as in the PDF, the slides stay static. Animations stop when the visitor asks the system for less motion.
 
 Links use the part after `#`, such as `#/present/direction`. This works on static hosting without server rules.
 

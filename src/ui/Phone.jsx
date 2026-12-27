@@ -1,4 +1,5 @@
 import React from "react";
+import { useHint } from "./hint.jsx";
 import {
   ArrowRight,
   Check,
@@ -24,7 +25,7 @@ export const journey = [
 
 const screens = [
   {
-    banner: "Your order arrived today",
+    banner: "Your running shoes arrived",
     kicker: "Invite a friend",
     title: "Know someone who would love this too?",
     text: "Your friend gets $10 off a first order. You get $10 in credit after it is delivered and kept.",
@@ -78,7 +79,7 @@ export function Phone({ step, onNext }) {
         <span />
       </div>
       <div className="phone-top">
-        <strong>My store</strong>
+        <strong>Sports store</strong>
         <span>
           <Search size={17} />
           <ShoppingBag size={17} />
@@ -155,27 +156,35 @@ export function Phone({ step, onNext }) {
   );
 }
 
-export function JourneySteps({ step, onSelect }) {
+export function JourneySteps({ step, onSelect, hints = {} }) {
+  const bind = useHint();
   return (
     <ol className="journey-steps">
-      {journey.map((item, index) => (
-        <li key={item.id}>
-          <button
-            type="button"
-            className={
-              index === step ? "is-active" : index < step ? "is-done" : ""
-            }
-            aria-current={index === step ? "step" : undefined}
-            onClick={() => onSelect(index)}
-          >
-            <i>{index < step ? <Check size={15} /> : index + 1}</i>
-            <span>
-              <strong>{item.label}</strong>
-              <small>{item.actor}</small>
-            </span>
-          </button>
-        </li>
-      ))}
+      {journey.map((item, index) => {
+        const props = bind(hints[item.id]);
+        return (
+          <li key={item.id}>
+            <button
+              type="button"
+              className={
+                index === step ? "is-active" : index < step ? "is-done" : ""
+              }
+              aria-current={index === step ? "step" : undefined}
+              {...props}
+              onClick={(event) => {
+                props.onClick?.(event);
+                onSelect(index);
+              }}
+            >
+              <i>{index < step ? <Check size={15} /> : index + 1}</i>
+              <span>
+                <strong>{item.label}</strong>
+                <small>{item.actor}</small>
+              </span>
+            </button>
+          </li>
+        );
+      })}
     </ol>
   );
 }

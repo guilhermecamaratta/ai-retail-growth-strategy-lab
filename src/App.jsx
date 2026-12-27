@@ -24,7 +24,11 @@ import {
   useHashRoute,
   useSlideControls,
   useStageWidth,
+  PointerTip,
+  ZoomButton,
 } from "./ui/stage.jsx";
+import { AboutBody, ContextStrip, about } from "./ui/about.jsx";
+import { HintProvider } from "./ui/hint.jsx";
 import { Slide } from "./deck/Slides.jsx";
 import { partOf, parts, slides, sources, totalMinutes } from "./deck/slides.js";
 import Explore from "./pages/Explore.jsx";
@@ -108,6 +112,7 @@ function Present({ index, navigate }) {
   const part = partOf(slide);
   const [panel, setPanel] = useState("");
   const [notes, setNotes] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const slot = useRef(null);
   const stage = useRef(null);
   const [fullscreen, toggleFullscreen] = useFullscreen(stage);
@@ -127,32 +132,36 @@ function Present({ index, navigate }) {
   const partIndex = part ? part.number : index === 0 ? 0 : parts.length + 1;
   return (
     <main className="present">
-      <div className="present-tools">
-        <button type="button" onClick={() => setPanel("index")}>
-          <ListTree size={16} />
-          Index
-        </button>
-        <button
-          type="button"
-          aria-pressed={notes}
-          onClick={() => setNotes(!notes)}
-        >
-          <MessageSquareText size={16} />
-          Notes
-        </button>
-        <button type="button" onClick={() => setPanel("sources")}>
-          <BookOpen size={16} />
-          Sources
-        </button>
-        <button type="button" onClick={toggleFullscreen}>
-          <Expand size={16} />
-          Fullscreen
-        </button>
+      <div className="present-head">
+        <ContextStrip onOpen={() => setPanel("about")} />
+        <div className="present-tools">
+          <button type="button" onClick={() => setPanel("index")}>
+            <ListTree size={16} />
+            Index
+          </button>
+          <button
+            type="button"
+            aria-pressed={notes}
+            onClick={() => setNotes(!notes)}
+          >
+            <MessageSquareText size={16} />
+            Notes
+          </button>
+          <button type="button" onClick={() => setPanel("sources")}>
+            <BookOpen size={16} />
+            Sources
+          </button>
+          <button type="button" onClick={toggleFullscreen}>
+            <Expand size={16} />
+            Fullscreen
+          </button>
+        </div>
       </div>
       <div className={`present-row ${notes ? "has-notes" : ""}`}>
         <div className="stage-slot" ref={slot}>
           <div
-            className={`stage ${fullscreen ? "is-fullscreen" : ""}`}
+            className={`stage ${fullscreen ? "is-fullscreen" : ""} ${zoomed ? "is-zoomed" : ""}`}
+            data-scroll={zoomed ? "" : undefined}
             ref={stage}
             {...controls}
             style={!fullscreen && width ? { width } : undefined}
@@ -191,6 +200,7 @@ function Present({ index, navigate }) {
               </div>
             )}
           </div>
+          <ZoomButton zoomed={zoomed} onToggle={() => setZoomed(!zoomed)} />
         </div>
         {notes && (
           <aside className="notes">
@@ -242,6 +252,7 @@ function Present({ index, navigate }) {
           <small aria-live="polite">
             {part ? `Part ${part.number} of ${parts.length}, ` : ""}slide{" "}
             {index + 1} of {slides.length}
+            <PointerTip />
           </small>
         </div>
         <button
@@ -253,6 +264,15 @@ function Present({ index, navigate }) {
           <ArrowRight size={18} />
         </button>
       </footer>
+      {panel === "about" && (
+        <Drawer
+          title={config.shortName}
+          kicker={about.segment}
+          onClose={() => setPanel("")}
+        >
+          <AboutBody />
+        </Drawer>
+      )}
       {panel === "index" && (
         <Drawer
           title="Presentation index"
@@ -334,7 +354,6 @@ export default function App() {
   const [route, navigate] = useHashRoute(parseRoute);
   if (route.mode === "print") return <Print />;
   const slide = route.mode === "present" ? slides[route.index] : null;
-  const part = slide && partOf(slide);
   const pages = {
     explore: Explore,
     lab: Lab,
@@ -344,32 +363,30 @@ export default function App() {
   };
   const Page = pages[route.mode];
   return (
-    <div className={`app app--${route.mode}`}>
-      <header className="topbar">
-        <Brand navigate={navigate}>
-          {part
-            ? `Part ${part.number} of ${parts.length}: ${part.short}`
-            : "Personal product study"}
-        </Brand>
-        <ModeNav mode={route.mode} navigate={navigate} />
-        <p className="topbar-note">Synthetic data</p>
-      </header>
-      {slide ? (
-        <Present index={route.index} navigate={navigate} />
-      ) : (
-        <Page navigate={navigate} detail={route.detail} />
-      )}
-      {!slide && (
-        <footer className="page-foot">
-          <span>
-            Product, design, frontend and backend by Guilherme Camaratta
-          </span>
-          <span>
-            Independent educational study. Synthetic data, no affiliation with
-            any company.
-          </span>
-        </footer>
-      )}
-    </div>
+    <HintProvider>
+      <div className={`app app--${route.mode}`}>
+        <header className="topbar">
+          <Brand navigate={navigate}>{about.brandLine}</Brand>
+          <ModeNav mode={route.mode} navigate={navigate} />
+          <p className="topbar-note">Fictional company, synthetic data</p>
+        </header>
+        {slide ? (
+          <Present index={route.index} navigate={navigate} />
+        ) : (
+          <Page navigate={navigate} detail={route.detail} />
+        )}
+        {!slide && (
+          <footer className="page-foot">
+            <span>
+              Product, design, frontend and backend by Guilherme Camaratta
+            </span>
+            <span>
+              Independent educational study. Synthetic data, no affiliation with
+              any company.
+            </span>
+          </footer>
+        )}
+      </div>
+    </HintProvider>
   );
 }
